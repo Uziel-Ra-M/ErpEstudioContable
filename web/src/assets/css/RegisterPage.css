@@ -1,0 +1,406 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/Manrope-variable.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+.register-screen {
+  --landing-slate: #3B4F5E;
+  --landing-ink: #1F2933;
+  --landing-red: #D36A73;
+  --landing-red-dark: #A63D46;
+  --landing-surface: #FFFFFF;
+  --landing-border: color-mix(in srgb, var(--landing-slate) 18%, transparent);
+
+  position: relative;
+
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem;
+  font-family: 'Manrope', sans-serif;
+}
+
+.register-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.register-card {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 780px;
+  padding: 1.6rem 2rem 2.4rem;
+
+  border: 1px solid var(--landing-border);
+  border-radius: 0.9rem;
+
+  background: var(--landing-surface);
+  box-shadow: 0 12px 30px -28px color-mix(in srgb, var(--landing-ink) 50%, transparent);
+
+  animation: register-card-enter 500ms ease both;
+}
+
+.register-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1.2fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Panel de marca (formulario y pantalla de cuenta creada): solo el logo, centrado.
+   --register-logo-width y --register-logo-max-height son los valores a retocar para su tamaño */
+.register-sidebar,
+.register-success-sidebar {
+  --register-logo-width: 20rem;
+  --register-logo-max-height: 13rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.register-logo {
+  display: block;
+  width: min(100%, var(--register-logo-width));
+  height: auto;
+  max-height: var(--register-logo-max-height);
+  object-fit: contain;
+}
+
+.register-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--landing-border);
+}
+
+.register-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.register-success-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1.2fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.register-success-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.register-back-link {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.25rem 0 1.5rem;
+  padding: 0.35rem 0.55rem;
+
+  border: 1px solid var(--landing-border);
+  border-radius: 0.5rem;
+
+  color: var(--landing-slate);
+  background: var(--landing-surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.register-back-link:hover {
+  border-color: color-mix(in srgb, var(--landing-red-dark) 55%, var(--landing-border));
+
+  color: var(--landing-red-dark);
+  background: var(--landing-surface);
+
+  transform: translateX(-1px);
+}
+
+.register-back-link:focus-visible,
+.register-submit-button:focus-visible,
+.register-toggle-password:focus-visible,
+.register-forgot-link:focus-visible {
+  outline: 2px solid var(--landing-red-dark);
+  outline-offset: 2px;
+}
+
+.register-form-header {
+  margin-bottom: 1.6rem;
+}
+
+.register-form-header h1 {
+  margin: 0 0 0.3rem;
+
+  color: var(--landing-ink);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.register-form-header p {
+  margin: 0;
+
+  color: var(--landing-slate);
+  font-size: 0.87rem;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.register-field {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-bottom: 1.1rem;
+}
+
+.register-field-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  color: var(--landing-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.register-input-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.register-field input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+
+  border: 1.5px solid var(--landing-border);
+  border-radius: 10px;
+
+  color: var(--landing-ink);
+  background: var(--landing-surface);
+  font: inherit;
+  font-size: 0.95rem;
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.register-input-wrapper input {
+  padding-right: 2.5rem;
+}
+
+.register-field input::placeholder {
+  color: color-mix(in srgb, var(--landing-slate) 60%, transparent);
+}
+
+.register-field input:disabled {
+  background: color-mix(in srgb, var(--landing-slate) 8%, transparent);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.register-field input:focus {
+  border-color: var(--landing-red-dark);
+
+  outline: none;
+
+  background: var(--landing-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--landing-red) 16%, transparent);
+}
+
+.register-field-invalid input {
+  border-color: var(--landing-red-dark);
+}
+
+.register-field-invalid input:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--landing-red) 16%, transparent);
+}
+
+.register-toggle-password {
+  position: absolute;
+  right: 0.6rem;
+
+  display: grid;
+  padding: 0.25rem;
+
+  border: none;
+  border-radius: 6px;
+
+  color: var(--landing-slate);
+  background: transparent;
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.register-toggle-password:hover:not(:disabled) {
+  color: var(--landing-ink);
+}
+
+.register-toggle-password:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.register-field-error {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  color: var(--landing-red-dark);
+  font-size: 0.78rem;
+}
+
+.register-form-error {
+  margin: -0.3rem 0 0;
+  padding: 0.65rem 0.8rem;
+
+  border-radius: 8px;
+
+  color: var(--landing-red-dark);
+  background: color-mix(in srgb, var(--landing-red) 12%, transparent);
+  font-size: 0.82rem;
+}
+
+.register-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+  padding: 0.75rem;
+
+  border: none;
+  border-radius: 0.5rem;
+
+  color: var(--landing-surface);
+  background: var(--landing-red-dark);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.register-submit-button:hover:not(:disabled) {
+  background: var(--landing-ink);
+
+  transform: translateY(-1px);
+}
+
+.register-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.register-submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.register-forgot-link {
+  color: var(--landing-red-dark);
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.register-forgot-link:hover {
+  text-decoration: underline;
+}
+
+.register-success {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.register-success-link {
+  text-decoration: none;
+}
+
+@keyframes register-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .register-layout,
+  .register-success-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .register-sidebar,
+  .register-success-sidebar {
+    --register-logo-width: 15rem;
+    --register-logo-max-height: 10rem;
+  }
+
+  .register-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .register-screen {
+    padding: 1rem;
+  }
+
+  .register-card {
+    padding: 1.2rem 1.4rem 1.75rem;
+
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-card {
+    animation: none;
+  }
+
+  .register-back-link,
+  .register-submit-button,
+  .register-field input,
+  .register-toggle-password {
+    transition: none;
+  }
+}

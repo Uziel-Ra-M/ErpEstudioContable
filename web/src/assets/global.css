@@ -1,0 +1,88 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+
+  /* Base y texto */
+  --color-text-primary: #1f2933;
+  --color-text-secondary: #3b4f5e;
+  --color-text-on-dark: #ffffff;
+  --color-text-disabled: rgba(59, 79, 94, 0.5);
+  --color-text-primary-hover: #3b4f5e;
+
+  /* Superficies */
+  --color-background: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-input: #ffffff;
+  --color-surface-disabled: #e1e6e8;
+  --color-border: #e1e6e8;
+
+  /* Estados */
+  --color-accent: #ca6771;
+  --color-accent-background: rgba(202, 103, 113, 0.12);
+  --color-accent-focus: rgba(202, 103, 113, 0.16);
+  --color-highlight: #ca6771;
+
+  /* Éxito */
+  --color-success: #4f7a6b;
+  --color-success-background: rgba(79, 122, 107, 0.12);
+
+  --color-danger: #ca6771;
+  --color-danger-background: #f5e9eb;
+  --color-danger-background-strong: rgba(202, 103, 113, 0.16);
+
+  /* Navegación */
+  --color-navigation-text: #ffffff;
+  --color-navigation-text-muted: rgba(255, 255, 255, 0.72);
+  --color-navigation-text-danger: #f5e9eb;
+  --color-navigation-surface: rgba(255, 255, 255, 0.08);
+  --color-navigation-danger-background: rgba(202, 103, 113, 0.16);
+
+  /* Cuadrícula de fondo */
+  --grid-background: #f7f7f5;
+  --grid-line-color: #3b4f5e;
+  --grid-line-opacity: 5%;
+  --grid-size: 56px;
+  --grid-line-width: 1px;
+
+  /* Fondos decorativos */
+  --color-background-accent-soft: #f5e9eb;
+  --color-background-highlight-soft: #e1e6e8;
+
+  /* Sombras */
+  --shadow-card: 0 1px 3px rgba(31, 41, 51, 0.05);
+  --shadow-login-card:
+    0 1px 2px rgba(31, 41, 51, 0.06),
+    0 24px 60px -14px rgba(31, 41, 51, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.app-shell,
+.index-page,
+.login-screen,
+.register-screen {
+  background-color: var(--grid-background);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--grid-line-color) var(--grid-line-opacity), transparent) var(--grid-line-width), transparent var(--grid-line-width)),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid-line-color) var(--grid-line-opacity), transparent) var(--grid-line-width), transparent var(--grid-line-width));
+  background-size: var(--grid-size) var(--grid-size);
+}

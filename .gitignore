@@ -1,0 +1,26 @@
+# Claves y configuración local (nunca subir)
+.env
+.env.*
+!.env.example
+local.properties
+
+# Dependencias y entornos
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Compilación
+dist/
+build/
+.gradle/
+*.apk
+*.aab
+
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

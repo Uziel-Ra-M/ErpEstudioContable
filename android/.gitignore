@@ -1,0 +1,22 @@
+# Local IDE and SDK settings
+.idea/
+*.iml
+local.properties
+
+# Gradle and generated outputs
+.gradle/
+.audit-build/
+.kotlin/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+
+# Signing material and OS files
+*.jks
+*.keystore
+.DS_Store
+Thumbs.db
